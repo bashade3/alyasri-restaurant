@@ -1,0 +1,809 @@
+‏<!doctype html>
+‏<html lang="ar" dir="rtl">
+‏<head>
+‏  <meta charset="utf-8" />
+‏  <meta name="viewport" content="width=device-width, initial-scale=1" />
+‏  <title>مطعم الياسري | أكل عراقي أصيل</title>
+‏  <meta name="description" content="مطعم الياسري - أكلات عراقية أصيلة، مشاوي، كباب، تشريب، قيمر وكاهي. اطلب الآن أو احجز طاولة." />
+‏  <style>
+‏    :root{
+‏      --bg:#07070a;
+‏      --card:#0d0f14cc;
+‏      --card2:#0b0c10;
+‏      --text:#eef1ff;
+‏      --muted:#aab1c6;
+‏      --brand:#ffb21a;
+‏      --brand2:#ff3d7f;
+‏      --line:#1a1d27;
+‏      --shadow: 0 18px 60px rgba(0,0,0,.55);
+‏      --radius: 18px;
+‏      --max: 1100px;
+    }
+
+‏    *{box-sizing:border-box}
+‏    html,body{height:100%}
+‏    body{
+‏      margin:0;
+‏      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+‏      background: radial-gradient(1200px 600px at 20% 10%, rgba(255,178,26,.18), transparent 55%),
+‏                  radial-gradient(900px 500px at 80% 20%, rgba(255,61,127,.16), transparent 55%),
+‏                  radial-gradient(800px 700px at 50% 100%, rgba(90,140,255,.12), transparent 55%),
+‏                  linear-gradient(180deg, var(--bg), #05060a 55%, #03040a);
+‏      color:var(--text);
+‏      overflow-x:hidden;
+    }
+
+‏    a{color:inherit; text-decoration:none}
+‏    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+‏    .blur-orb{
+‏      position:absolute; inset:auto;
+‏      width:520px; height:520px;
+‏      filter: blur(70px);
+‏      opacity:.35;
+‏      pointer-events:none;
+‏      border-radius:50%;
+‏      background: radial-gradient(circle at 30% 30%, var(--brand), transparent 55%),
+‏                  radial-gradient(circle at 70% 70%, var(--brand2), transparent 55%);
+‏      top:-200px; right:-180px;
+    }
+
+‏    /* NAV */
+‏    .nav{
+‏      position:sticky; top:0; z-index:40;
+‏      backdrop-filter: blur(14px);
+‏      background: linear-gradient(180deg, rgba(10,11,16,.78), rgba(10,11,16,.35));
+‏      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+‏    .navin{
+‏      display:flex; align-items:center; justify-content:space-between;
+‏      padding:14px 0;
+‏      gap:12px;
+    }
+‏    .brand{
+‏      display:flex; align-items:center; gap:10px;
+‏      min-width:200px;
+    }
+‏    .logo{
+‏      width:42px; height:42px; border-radius:14px;
+‏      background:
+‏        radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 40%),
+‏        linear-gradient(135deg, rgba(255,178,26,.95), rgba(255,61,127,.85));
+‏      box-shadow: 0 14px 40px rgba(255,178,26,.12);
+‏      position:relative;
+‏      overflow:hidden;
+    }
+‏    .logo:after{
+‏      content:"";
+‏      position:absolute; inset:-1px;
+‏      background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+‏      transform: translateX(-60%);
+‏      animation: shine 4.6s ease-in-out infinite;
+    }
+‏    @keyframes shine{
+‏      0%,35%{transform: translateX(-60%)}
+‏      55%{transform: translateX(60%)}
+‏      100%{transform: translateX(60%)}
+    }
+‏    .brand h1{
+‏      margin:0;
+‏      font-size:16px;
+‏      letter-spacing:.2px;
+‏      line-height:1.1;
+    }
+‏    .brand small{display:block; color:var(--muted); font-size:12px; margin-top:3px}
+
+‏    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
+‏    .navlinks a{
+‏      padding:8px 10px;
+‏      border-radius:12px;
+‏      color:var(--muted);
+‏      border:1px solid transparent;
+‏      transition:.2s ease;
+‏      font-size:13px;
+    }
+‏    .navlinks a:hover{
+‏      color:var(--text);
+‏      border-color: rgba(255,255,255,.10);
+‏      background: rgba(255,255,255,.04);
+    }
+
+‏    .navcta{display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width:200px}
+‏    .btn{
+‏      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+‏      padding:10px 14px;
+‏      border-radius:14px;
+‏      border:1px solid rgba(255,255,255,.12);
+‏      background: rgba(255,255,255,.04);
+‏      color:var(--text);
+‏      font-weight:600;
+‏      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+‏      transition:.18s ease;
+‏      cursor:pointer;
+‏      user-select:none;
+‏      font-size:13px;
+‏      white-space:nowrap;
+    }
+‏    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18)}
+‏    .btn.primary{
+‏      border:none;
+‏      background: linear-gradient(135deg, rgba(255,178,26,.95), rgba(255,61,127,.86));
+‏      box-shadow: 0 18px 55px rgba(255,61,127,.16);
+    }
+‏    .btn.primary:hover{filter:saturate(1.05) brightness(1.02)}
+‏    .btn .dot{
+‏      width:8px; height:8px; border-radius:50%;
+‏      background: rgba(255,255,255,.85);
+‏      box-shadow: 0 0 0 6px rgba(255,255,255,.10);
+    }
+
+‏    /* HERO */
+‏    header.hero{
+‏      position:relative;
+‏      padding:44px 0 22px;
+    }
+‏    .heroGrid{
+‏      display:grid;
+‏      grid-template-columns: 1.2fr .8fr;
+‏      gap:18px;
+‏      align-items:stretch;
+    }
+‏    .heroCard{
+‏      border-radius: var(--radius);
+‏      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+‏      border:1px solid rgba(255,255,255,.10);
+‏      box-shadow: var(--shadow);
+‏      overflow:hidden;
+‏      position:relative;
+    }
+‏    .heroMain{
+‏      padding:22px 18px;
+‏      min-height: 360px;
+‏      display:flex;
+‏      flex-direction:column;
+‏      justify-content:space-between;
+‏      gap:16px;
+    }
+‏    .badge{
+‏      display:inline-flex; align-items:center; gap:10px;
+‏      padding:8px 12px;
+‏      border-radius:999px;
+‏      border:1px solid rgba(255,255,255,.12);
+‏      background: rgba(0,0,0,.22);
+‏      color:var(--muted);
+‏      width:fit-content;
+‏      font-size:12px;
+    }
+‏    .badge b{color:var(--text)}
+‏    .headline{
+‏      margin:0;
+‏      font-size: clamp(26px, 4.8vw, 46px);
+‏      line-height:1.15;
+‏      letter-spacing:.2px;
+    }
+‏    .sub{
+‏      margin:0;
+‏      color:var(--muted);
+‏      line-height:1.8;
+‏      font-size:14px;
+‏      max-width: 62ch;
+    }
+‏    .heroActions{
+‏      display:flex; gap:10px; flex-wrap:wrap;
+‏      align-items:center;
+    }
+‏    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+‏    .chip{
+‏      padding:8px 10px;
+‏      border-radius:999px;
+‏      background: rgba(255,255,255,.04);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      color: var(--muted);
+‏      font-size:12px;
+    }
+‏    .heroSide{
+‏      padding:18px;
+‏      display:flex;
+‏      flex-direction:column;
+‏      gap:12px;
+    }
+‏    .photo{
+‏      border-radius: 16px;
+‏      border:1px solid rgba(255,255,255,.10);
+‏      overflow:hidden;
+‏      position:relative;
+‏      min-height: 210px;
+‏      background:
+‏        radial-gradient(900px 260px at 30% 30%, rgba(255,178,26,.30), transparent 55%),
+‏        radial-gradient(800px 240px at 80% 40%, rgba(255,61,127,.26), transparent 58%),
+‏        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+‏    .photo:before{
+‏      content:"";
+‏      position:absolute; inset:0;
+‏      background-image:
+‏        radial-gradient(circle at 20% 25%, rgba(255,255,255,.12), transparent 30%),
+‏        radial-gradient(circle at 70% 40%, rgba(255,255,255,.10), transparent 35%),
+‏        radial-gradient(circle at 40% 80%, rgba(255,255,255,.10), transparent 38%);
+‏      opacity:.9;
+‏      mix-blend-mode: overlay;
+    }
+‏    .photo .plate{
+‏      position:absolute; inset:auto 12px 12px 12px;
+‏      background: rgba(0,0,0,.35);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      border-radius: 14px;
+‏      padding:12px;
+‏      display:flex;
+‏      align-items:center;
+‏      justify-content:space-between;
+‏      gap:10px;
+‏      backdrop-filter: blur(10px);
+    }
+‏    .plate h3{margin:0; font-size:14px}
+‏    .plate p{margin:0; color:var(--muted); font-size:12px}
+
+‏    .statRow{
+‏      display:grid;
+‏      grid-template-columns: repeat(3, 1fr);
+‏      gap:10px;
+    }
+‏    .stat{
+‏      border-radius: 16px;
+‏      background: rgba(255,255,255,.03);
+‏      border:1px solid rgba(255,255,255,.09);
+‏      padding:12px;
+    }
+‏    .stat b{display:block; font-size:16px}
+‏    .stat span{color:var(--muted); font-size:12px}
+
+‏    /* SECTIONS */
+‏    section{padding: 22px 0}
+‏    .secHead{
+‏      display:flex; align-items:flex-end; justify-content:space-between;
+‏      gap:12px; flex-wrap:wrap;
+‏      margin-bottom:12px;
+    }
+‏    .secHead h2{
+‏      margin:0; font-size:18px;
+‏      letter-spacing:.2px;
+    }
+‏    .secHead p{margin:0; color:var(--muted); font-size:13px}
+
+‏    .grid3{
+‏      display:grid;
+‏      grid-template-columns: repeat(3, 1fr);
+‏      gap:12px;
+    }
+‏    .card{
+‏      border-radius: var(--radius);
+‏      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+‏      border:1px solid rgba(255,255,255,.10);
+‏      box-shadow: 0 14px 45px rgba(0,0,0,.28);
+‏      padding:14px;
+‏      overflow:hidden;
+‏      position:relative;
+    }
+‏    .card h3{margin:0 0 6px 0; font-size:14px}
+‏    .card p{margin:0; color:var(--muted); font-size:13px; line-height:1.7}
+‏    .icon{
+‏      width:42px; height:42px; border-radius:16px;
+‏      background: rgba(255,255,255,.06);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      display:grid; place-items:center;
+‏      margin-bottom:10px;
+‏      font-size:18px;
+    }
+
+‏    /* MENU */
+‏    .menuGrid{
+‏      display:grid;
+‏      grid-template-columns: 1fr 1fr;
+‏      gap:12px;
+    }
+‏    .menuItem{
+‏      display:flex;
+‏      align-items:flex-start;
+‏      justify-content:space-between;
+‏      gap:12px;
+‏      padding:14px;
+‏      border-radius: 18px;
+‏      border:1px solid rgba(255,255,255,.10);
+‏      background: rgba(0,0,0,.20);
+    }
+‏    .menuItem .left{max-width: 78%}
+‏    .menuItem h4{margin:0 0 6px 0; font-size:14px}
+‏    .menuItem p{margin:0; color:var(--muted); font-size:12.5px; line-height:1.7}
+‏    .price{
+‏      padding:8px 10px;
+‏      border-radius:999px;
+‏      font-weight:800;
+‏      font-size:12px;
+‏      background: linear-gradient(135deg, rgba(255,178,26,.95), rgba(255,61,127,.86));
+‏      white-space:nowrap;
+‏      box-shadow: 0 16px 40px rgba(255,61,127,.14);
+    }
+‏    .tagRow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+‏    .tag{
+‏      font-size:11.5px;
+‏      color: var(--muted);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      background: rgba(255,255,255,.03);
+‏      padding:7px 10px;
+‏      border-radius:999px;
+    }
+
+‏    /* REVIEWS */
+‏    .review{
+‏      display:flex; gap:12px;
+‏      align-items:flex-start;
+    }
+‏    .avatar{
+‏      width:42px; height:42px;
+‏      border-radius: 16px;
+‏      background: linear-gradient(135deg, rgba(90,140,255,.55), rgba(255,61,127,.45));
+‏      border:1px solid rgba(255,255,255,.12);
+‏      flex:0 0 auto;
+    }
+‏    .stars{color:#ffd66b; letter-spacing:2px; font-size:12px}
+‏    .review b{display:block; font-size:13px}
+‏    .review small{color:var(--muted)}
+
+‏    /* CONTACT */
+‏    .contactGrid{
+‏      display:grid;
+‏      grid-template-columns: 1fr 1fr;
+‏      gap:12px;
+    }
+‏    .field{
+‏      display:flex;
+‏      flex-direction:column;
+‏      gap:6px;
+‏      margin-bottom:10px;
+    }
+‏    label{font-size:12px; color:var(--muted)}
+‏    input, textarea{
+‏      background: rgba(0,0,0,.28);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      border-radius: 14px;
+‏      padding:12px;
+‏      color: var(--text);
+‏      outline:none;
+‏      font-size:13px;
+    }
+‏    textarea{min-height: 110px; resize: vertical}
+
+‏    /* FOOTER */
+‏    footer{
+‏      border-top:1px solid rgba(255,255,255,.06);
+‏      padding:16px 0 26px;
+‏      color: var(--muted);
+‏      font-size:12px;
+    }
+
+‏    /* WhatsApp Floating */
+‏    .floatWA{
+‏      position:fixed;
+‏      left:16px;
+‏      bottom:16px;
+‏      z-index:60;
+‏      display:flex;
+‏      gap:10px;
+‏      align-items:center;
+    }
+‏    .waBtn{
+‏      width:52px; height:52px;
+‏      border-radius: 18px;
+‏      display:grid; place-items:center;
+‏      background: linear-gradient(135deg, #22c55e, #16a34a);
+‏      box-shadow: 0 18px 50px rgba(34,197,94,.22);
+‏      border:1px solid rgba(255,255,255,.12);
+    }
+‏    .waHint{
+‏      padding:10px 12px;
+‏      border-radius: 16px;
+‏      background: rgba(10,11,16,.65);
+‏      border:1px solid rgba(255,255,255,.10);
+‏      backdrop-filter: blur(10px);
+‏      color: var(--muted);
+‏      font-size:12px;
+‏      display:none;
+    }
+‏    .floatWA:hover .waHint{display:block}
+
+‏    /* Responsive */
+‏    @media (max-width: 920px){
+‏      .heroGrid{grid-template-columns: 1fr}
+‏      .navcta{min-width:auto}
+‏      .brand{min-width:auto}
+    }
+‏    @media (max-width: 720px){
+‏      .navlinks{display:none}
+‏      .grid3{grid-template-columns: 1fr}
+‏      .menuGrid{grid-template-columns: 1fr}
+‏      .contactGrid{grid-template-columns: 1fr}
+‏      .statRow{grid-template-columns: 1fr 1fr 1fr}
+    }
+‏  </style>
+‏</head>
+
+‏<body>
+‏  <div class="blur-orb" aria-hidden="true"></div>
+
+‏  <nav class="nav">
+‏    <div class="wrap navin">
+‏      <a class="brand" href="#top" aria-label="العودة للأعلى">
+‏        <div class="logo" aria-hidden="true"></div>
+‏        <div>
+‏          <h1>مطعم الياسري</h1>
+‏          <small>أكل عراقي أصيل • مشاوي • جلسات عائلية</small>
+‏        </div>
+‏      </a>
+
+‏      <div class="navlinks" role="navigation" aria-label="روابط الموقع">
+‏        <a href="#menu">المنيو</a>
+‏        <a href="#offers">العروض</a>
+‏        <a href="#about">عنّا</a>
+‏        <a href="#reviews">آراء الزبائن</a>
+‏        <a href="#contact">تواصل</a>
+‏      </div>
+
+‏      <div class="navcta">
+‏        <a class="btn" href="#menu"><span class="dot" aria-hidden="true"></span>شوف المنيو</a>
+‏        <a class="btn primary" href="#contact">احجز طاولة</a>
+‏      </div>
+‏    </div>
+‏  </nav>
+
+‏  <header class="hero" id="top">
+‏    <div class="wrap heroGrid">
+‏      <div class="heroCard">
+‏        <div class="heroMain">
+‏          <div>
+‏            <div class="badge">
+‏              <span>🔥</span>
+‏              <span>طازج يوميًا • توصيل سريع • <b>نظافة وجودة</b></span>
+‏            </div>
+
+‏            <h2 class="headline">طعم عراقي يفتح النفس…<br/>من أول لقمة 💛</h2>
+‏            <p class="sub">
+              مرحبًا بك في <b>مطعم الياسري</b> — منيو غني بالمشاوي والكباب والتشريب والبرياني،
+              مع جلسات عائلية راقية وخدمة سريعة. اطلب الآن أو احجز طاولة خلال دقيقة.
+‏            </p>
+
+‏            <div class="chips">
+‏              <span class="chip">مشاوي على الفحم</span>
+‏              <span class="chip">كباب عراقي</span>
+‏              <span class="chip">تشريب ولحم</span>
+‏              <span class="chip">أكلات بيتية</span>
+‏              <span class="chip">حلويات عراقية</span>
+‏            </div>
+‏          </div>
+
+‏          <div class="heroActions">
+‏            <a class="btn primary" href="#menu">ابدأ الطلب من المنيو</a>
+‏            <a class="btn" href="#offers">العروض الحالية</a>
+‏            <a class="btn" href="#contact">اتصل بنا</a>
+‏          </div>
+‏        </div>
+‏      </div>
+
+‏      <aside class="heroCard heroSide">
+‏        <div class="photo" aria-label="صورة رمزية للأجواء">
+‏          <div class="plate">
+‏            <div>
+‏              <h3>طبق اليوم: كباب الياسري</h3>
+‏              <p>فحم • تتبيلة خاصة • خبز تنور</p>
+‏            </div>
+‏            <div class="price">اطلب الآن</div>
+‏          </div>
+‏        </div>
+
+‏        <div class="statRow">
+‏          <div class="stat"><b>⭐ 4.8</b><span>تقييم الزبائن</span></div>
+‏          <div class="stat"><b>⏱️ 25</b><span>دقيقة متوسط التوصيل</span></div>
+‏          <div class="stat"><b>🍽️ 40+</b><span>طبق بالمنيو</span></div>
+‏        </div>
+
+‏        <div class="card" style="padding:12px">
+‏          <h3 style="margin:0 0 6px 0">أوقات العمل</h3>
+‏          <p style="margin:0;color:var(--muted);line-height:1.7">
+            يوميًا: 12:00 ظهرًا – 1:00 بعد منتصف الليل<br/>
+            (عدّلها حسب وقت مطعمك)
+‏          </p>
+‏        </div>
+‏      </aside>
+‏    </div>
+‏  </header>
+
+‏  <main class="wrap">
+
+‏    <section id="offers">
+‏      <div class="secHead">
+‏        <h2>العروض</h2>
+‏        <p>عروض قابلة للتعديل بسهولة من داخل الكود</p>
+‏      </div>
+
+‏      <div class="grid3">
+‏        <div class="card">
+‏          <div class="icon">🎁</div>
+‏          <h3>بوكس العائلة</h3>
+‏          <p>مشاوي مشكلة + مقبلات + مشروب. مناسب لـ 4–5 أشخاص.</p>
+‏        </div>
+‏        <div class="card">
+‏          <div class="icon">🔥</div>
+‏          <h3>مشاوي على الفحم</h3>
+‏          <p>خصم على المشاوي أيام الأسبوع + صوصات مجانية.</p>
+‏        </div>
+‏        <div class="card">
+‏          <div class="icon">🚚</div>
+‏          <h3>توصيل سريع</h3>
+‏          <p>توصيل داخل المنطقة خلال وقت قصير (حسب التوفر).</p>
+‏        </div>
+‏      </div>
+‏    </section>
+
+‏    <section id="menu">
+‏      <div class="secHead">
+‏        <h2>المنيو</h2>
+‏        <p>اكتب الأسعار حسب عملتك — هنا أمثلة فقط</p>
+‏      </div>
+
+‏      <div class="menuGrid">
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>كباب الياسري</h4>
+‏            <p>لحم صافي، تتبيلة خاصة، يقدم مع خبز تنور ومخلل.</p>
+‏            <div class="tagRow">
+‏              <span class="tag">الأكثر طلبًا</span>
+‏              <span class="tag">فحم</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>مشاوي مشكلة</h4>
+‏            <p>كباب + تكة + دجاج، مع مقبلات وصوصات.</p>
+‏            <div class="tagRow">
+‏              <span class="tag">مناسبة للمشاركة</span>
+‏              <span class="tag">حارة/عادية</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>تشريب لحم</h4>
+‏            <p>مرق أصيل، خبز، ولحم طري بنكهة عراقية.</p>
+‏            <div class="tagRow">
+‏              <span class="tag">بيتوتي</span>
+‏              <span class="tag">دسم مضبوط</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>برياني</h4>
+‏            <p>رز متبل، يقدم مع سلطة ولبن (اختياري).</p>
+‏            <div class="tagRow">
+‏              <span class="tag">مميز</span>
+‏              <span class="tag">نكهة غنية</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>سمك مسگوف (حسب التوفر)</h4>
+‏            <p>على الطريقة العراقية، مع خبز وطرشي.</p>
+‏            <div class="tagRow">
+‏              <span class="tag">طلب مسبق</span>
+‏              <span class="tag">فخم</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+
+‏        <div class="menuItem">
+‏          <div class="left">
+‏            <h4>حلويات عراقية</h4>
+‏            <p>كاهي وقيمر / زلابية (حسب اليوم).</p>
+‏            <div class="tagRow">
+‏              <span class="tag">حلو</span>
+‏              <span class="tag">بعد الأكل</span>
+‏            </div>
+‏          </div>
+‏          <div class="price">—</div>
+‏        </div>
+‏      </div>
+‏    </section>
+
+‏    <section id="about">
+‏      <div class="secHead">
+‏        <h2>عن مطعم الياسري</h2>
+‏        <p>هوية حديثة + طعم أصيل</p>
+‏      </div>
+
+‏      <div class="grid3">
+‏        <div class="card">
+‏          <div class="icon">👨‍🍳</div>
+‏          <h3>وصفات خاصة</h3>
+‏          <p>تتبيلات ومزاج عراقي مضبوط، من خبرة طويلة بالمطبخ.</p>
+‏        </div>
+‏        <div class="card">
+‏          <div class="icon">🧼</div>
+‏          <h3>نظافة وجودة</h3>
+‏          <p>اهتمام بالتفاصيل من المطبخ لحد تقديم الطبق.</p>
+‏        </div>
+‏        <div class="card">
+‏          <div class="icon">🏠</div>
+‏          <h3>جلسات عائلية</h3>
+‏          <p>أجواء مريحة للعائلة والأصدقاء مع خدمة سريعة.</p>
+‏        </div>
+‏      </div>
+‏    </section>
+
+‏    <section id="reviews">
+‏      <div class="secHead">
+‏        <h2>آراء الزبائن</h2>
+‏        <p>أمثلة — استبدلها بتقييماتك الحقيقية</p>
+‏      </div>
+
+‏      <div class="grid3">
+‏        <div class="card">
+‏          <div class="review">
+‏            <div class="avatar" aria-hidden="true"></div>
+‏            <div>
+‏              <div class="stars">★★★★★</div>
+‏              <b>أبو علي</b>
+‏              <small>طعم الكباب يخبل 🔥 وخدمة سريعة.</small>
+‏            </div>
+‏          </div>
+‏        </div>
+‏        <div class="card">
+‏          <div class="review">
+‏            <div class="avatar" aria-hidden="true"></div>
+‏            <div>
+‏              <div class="stars">★★★★★</div>
+‏              <b>سارة</b>
+‏              <small>المكان نظيف والأكل مرتب، أنصح بالتشريب.</small>
+‏            </div>
+‏          </div>
+‏        </div>
+‏        <div class="card">
+‏          <div class="review">
+‏            <div class="avatar" aria-hidden="true"></div>
+‏            <div>
+‏              <div class="stars">★★★★☆</div>
+‏              <b>حيدر</b>
+‏              <small>التوصيل ممتاز، بس أريد خيارات حارة أكثر 😄</small>
+‏            </div>
+‏          </div>
+‏        </div>
+‏      </div>
+‏    </section>
+
+‏    <section id="contact">
+‏      <div class="secHead">
+‏        <h2>تواصل وحجز</h2>
+‏        <p>اربطه بواتساب أو رقم هاتفك</p>
+‏      </div>
+
+‏      <div class="contactGrid">
+‏        <div class="card">
+‏          <h3 style="margin:0 0 10px 0">بيانات المطعم</h3>
+‏          <p style="margin:0;color:var(--muted);line-height:1.85">
+            📍 العنوان: <b>اكتب عنوان مطعم الياسري هنا</b><br/>
+            ☎️ الهاتف: <b>07XXXXXXXXX</b><br/>
+            🕒 أوقات العمل: <b>12:00 – 1:00</b><br/>
+            🚗 خدمة توصيل: <b>متوفرة</b>
+‏          </p>
+
+‏          <div style="height:12px"></div>
+‏          <div style="display:flex; gap:10px; flex-wrap:wrap">
+‏            <a class="btn primary" id="callBtn" href="tel:07744339777">اتصال مباشر</a>
+‏            <a class="btn" id="waBtnTop" href="#" target="_blank" rel="noopener">طلب عبر واتساب</a>
+‏          </div>
+‏        </div>
+
+‏        <div class="card">
+‏          <h3 style="margin:0 0 10px 0">نموذج حجز سريع</h3>
+‏          <form id="bookingForm">
+‏            <div class="field">
+‏              <label>الاسم</label>
+‏              <input required name="name" placeholder="اكتب اسمك" />
+‏            </div>
+‏            <div class="field">
+‏              <label>رقم الهاتف</label>
+‏              <input required name="phone" inputmode="tel" placeholder="07744339777" />
+‏            </div>
+‏            <div class="field">
+‏              <label>عدد الأشخاص</label>
+‏              <input required name="people" type="number" min="1" max="30" value="2" />
+‏            </div>
+‏            <div class="field">
+‏              <label>ملاحظة (اختياري)</label>
+‏              <textarea name="note" placeholder="مثال: طاولة عائلية، أو طلب كيك…"></textarea>
+‏            </div>
+
+‏            <button class="btn primary" type="submit">إرسال الحجز (واتساب)</button>
+‏            <p style="margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.7">
+              * هذا النموذج يرسل التفاصيل إلى واتساب. لا يوجد تخزين بيانات.
+‏            </p>
+‏          </form>
+‏        </div>
+‏      </div>
+‏    </section>
+
+‏    <footer>
+‏      <div class="wrap" style="padding:0">
+‏        <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center">
+‏          <span>© <span id="year"></span> مطعم الياسري — جميع الحقوق محفوظة</span>
+‏          <span>تصميم حصري • صفحة واحدة سريعة ومتجاوبة</span>
+‏        </div>
+‏      </div>
+‏    </footer>
+
+‏  </main>
+
+‏  <!-- WhatsApp Floating -->
+‏  <div class="floatWA" aria-label="زر واتساب عائم">
+‏    <a class="waBtn" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
+‏      <!-- Simple WA icon -->
+‏      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+‏        <path d="M20.5 11.6a8.5 8.5 0 0 1-12.9 7.2L4 20l1.3-3.5A8.5 8.5 0 1 1 20.5 11.6Z" stroke="rgba(255,255,255,.92)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+‏        <path d="M9.2 8.9c.3-.8.6-.8 1.1-.8h.8c.2 0 .5 0 .7.5l.8 1.8c.1.3.1.6-.1.8l-.5.6c-.2.2-.1.5 0 .7.5.9 1.3 1.7 2.2 2.2.2.1.5.2.7 0l.6-.5c.2-.2.5-.2.8-.1l1.8.8c.5.2.5.5.5.7v.8c0 .5 0 .8-.8 1.1-.7.3-2.2.5-4.3-.6-2.1-1.1-3.8-3.6-4.1-4.3-.3-.7-.1-1.5.2-2Z" fill="rgba(255,255,255,.92)"/>
+‏      </svg>
+‏    </a>
+‏    <div class="waHint">اطلب بسرعة عبر واتساب</div>
+‏  </div>
+
+‏  <script>
+    // ====== إعدادات سريعة (غيّرها حسب مطعمك) ======
+‏    const RESTAURANT_NAME = "مطعم الياسري";
+‏    const PHONE = "07744339777";  // ضع رقم الهاتف الحقيقي
+‏    const WHATSAPP = "9647744339777"; // رقم واتساب بصيغة دولية: 964 ثم الرقم بدون صفر بالبداية
+
+    // ====== ربط أزرار الاتصال وواتساب ======
+‏    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // زر واتساب في قسم التواصل + الزر العائم
+‏    const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+‏    const topWA = document.getElementById("waBtnTop");
+‏    const floatWA = document.getElementById("waFloat");
+‏    const callBtn = document.getElementById("callBtn");
+
+‏    callBtn.href = `tel:${PHONE}`;
+
+‏    const quickText = `مرحباً ${RESTAURANT_NAME} 👋\nأريد طلب/حجز.\n`;
+‏    topWA.href = waLink(quickText);
+‏    floatWA.href = waLink(quickText);
+
+    // ====== نموذج الحجز يرسل التفاصيل إلى واتساب ======
+‏    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+‏      e.preventDefault();
+‏      const fd = new FormData(e.target);
+‏      const name = fd.get("name");
+‏      const phone = fd.get("phone");
+‏      const people = fd.get("people");
+‏      const note = fd.get("note") || "—";
+
+‏      const msg =
+`مرحباً ${RESTAURANT_NAME} 👋
+أريد حجز طاولة:
+- الاسم: ${name}
+- الهاتف: ${phone}
+- عدد الأشخاص: ${people}
+- ملاحظة: ${note}`;
+
+‏      window.open(waLink(msg), "_blank");
+    });
+‏  </script>
+‏</body>
+‏</html>
